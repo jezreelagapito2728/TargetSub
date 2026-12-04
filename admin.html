@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TARGET - Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <main class="container-fluid">
+    <div id="message" role="alert"></div>
+    <h3>Accounts</h3>
+    <div class="table-responsive"><table class="table table-bordered bg-white">
+      <thead><tr><th>Email</th><th>First name</th><th>Last name</th><th>Address</th><th>Actions</th></tr></thead>
+      <tbody id="accounts"></tbody>
+    </table></div>
+    <h3>Purchase History</h3>
+    <div class="table-responsive"><table class="table table-bordered bg-white">
+      <thead><tr><th>ID</th><th>Email</th><th>Name</th><th>Plan</th><th>Price</th><th>Per</th><th>Date</th></tr></thead>
+      <tbody id="orders"></tbody>
+    </table></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+(async () => {
+  const me = await requireLogin();
+  if (!me.is_admin) { location.href = 'plans.html'; return; }
+
+  const users = await db.from('profiles').select('*').order('email');
+  const orders = await db.from('orders').select('*').order('id', { ascending: false });
+  if (users.error || orders.error) return say((users.error || orders.error).message, 'danger');
+
+  document.getElementById('accounts').append(...users.data.map(u => {
+    const inputs = ['firstname', 'lastname', 'address'].map(k => el('input', { className: 'form-control', value: u[k], name: k }));
+    const row = el('tr', {}, el('td', { textContent: u.email }), ...inputs.map(i => el('td', {}, i)));
+    const save = el('button', { className: 'btn btn-success btn-sm me-2', textContent: 'Save', onclick: async () => {
+      const changes = Object.fromEntries(inputs.map(i => [i.name, i.value]));
+      const { error } = await db.from('profiles').update(changes).eq('id', u.id);
+      say(error ? error.message : 'Saved', error ? 'danger' : 'success');
+    } });
+    const remove = el('button', { className: 'btn btn-danger btn-sm', textContent: 'Delete', disabled: u.id === me.id, onclick: async () => {
+      if (!confirm(`Delete ${u.email}?`)) return;
+      const { error } = await db.rpc('admin_delete_user', { p_user: u.id });
+      if (error) return say(error.message, 'danger');
+      location.reload();
+    } });
+    row.append(el('td', {}, save, remove));
+    return row;
+  }));
+
+  const emails = Object.fromEntries(users.data.map(u => [u.id, u.email]));
+  document.getElementById('orders').append(...orders.data.map(o => el('tr', {},
+    ...[o.id, emails[o.user_id], o.name, o.plan_name, `₱${o.price}`, o.per, new Date(o.created_at).toLocaleDateString()]
+      .map(v => el('td', { textContent: v })))));
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TARGET - Discounts</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <main class="container">
+    <h2 class="text-center mb-4">Discounts</h2>
+    <div id="message" role="alert"></div>
+    <div id="list" class="row g-3"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+(async () => {
+  await requireLogin();
+  const { data, error } = await db.from('discounts').select('*').order('id');
+  if (error) return say(error.message, 'danger');
+  document.getElementById('list').append(...data.map(p =>
+    el('div', { className: 'col-md-4' },
+      el('div', { className: 'card h-100' },
+        el('div', { className: 'card-body d-flex flex-column' },
+          el('h5', { textContent: p.Name }),
+          el('h6', { textContent: `${p.Plan} - ₱${p.Price} / ${p.Per}` }),
+          el('ul', {}, ...[p.Desc1, p.Desc2, p.Desc3, p.Desc4].map(d => el('li', { textContent: d }))),
+          el('a', { className: 'btn btn-success mt-auto', textContent: 'Pay', href: `checkout.html?type=discount&id=${p.id}` }))))));
+})();
+  </script>
+</body>
+</html>

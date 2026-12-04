@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TARGET - Checkout</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <main class="container" style="max-width:520px">
+    <h2>Order Summary</h2>
+    <div id="message" role="alert"></div>
+    <div id="summary"></div>
+    <button id="pay" class="btn btn-success w-100" disabled>Pay with demo balance</button>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+(async () => {
+  const profile = await requireLogin();
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  const id = Number(params.get('id'));
+  const table = type === 'discount' ? 'discounts' : 'plans';
+  const { data: p, error } = await db.from(table).select('*').eq('id', id).single();
+  if (error) return say('Plan not found', 'danger');
+
+  document.getElementById('summary').append(
+    el('h4', { textContent: p.Name }),
+    el('p', { textContent: `${p.Plan} - ₱${p.Price} / ${p.Per}` }),
+    el('p', { textContent: `Your balance: ₱${profile.balance}` }));
+
+  const button = document.getElementById('pay');
+  button.disabled = false;
+  button.onclick = async () => {
+    button.disabled = true;
+    const { error } = await db.rpc('buy', { p_type: type === 'discount' ? 'discount' : 'plan', p_id: id });
+    if (error) { button.disabled = false; return say(error.message, 'danger'); }
+    location.href = 'profile.html';
+  };
+})();
+  </script>
+</body>
+</html>

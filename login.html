@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TARGET - Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <main class="container" style="max-width:420px">
+    <h2 class="text-center">Login</h2>
+    <div id="message" role="alert"></div>
+    <form id="form">
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control mb-3" id="email" type="email" required>
+      <label class="form-label" for="password">Password</label>
+      <input class="form-control mb-3" id="password" type="password" required>
+      <button class="btn btn-success w-100">Login</button>
+    </form>
+    <p class="text-center mt-3">No account? <a href="register.html">Sign up</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+drawNav(null);
+const form = document.getElementById('form');
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  say('Logging in...');
+  const { error } = await db.auth.signInWithPassword({ email: form.email.value, password: form.password.value });
+  if (error) return say(error.message, 'danger');
+  location.href = 'plans.html';
+};
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TARGET - Sign Up</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <main class="container" style="max-width:420px">
+    <h2 class="text-center">Sign Up</h2>
+    <div id="message" role="alert"></div>
+    <form id="form">
+      <label class="form-label" for="firstname">First name</label>
+      <input class="form-control mb-3" id="firstname" type="text" required>
+      <label class="form-label" for="lastname">Last name</label>
+      <input class="form-control mb-3" id="lastname" type="text" required>
+      <label class="form-label" for="address">Address</label>
+      <input class="form-control mb-3" id="address" type="text" required>
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control mb-3" id="email" type="email" required>
+      <label class="form-label" for="password">Password</label>
+      <input class="form-control mb-3" id="password" type="password" minlength="8" required>
+      <label class="form-label" for="confirm">Confirm password</label>
+      <input class="form-control mb-3" id="confirm" type="password" required>
+      <button class="btn btn-success w-100">Sign Up</button>
+    </form>
+    <p class="text-center my-3">Already have an account? <a href="login.html">Login</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+drawNav(null);
+const form = document.getElementById('form');
+const value = (id) => document.getElementById(id).value;
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  if (value('password') !== value('confirm')) return say('Passwords do not match', 'danger');
+  say('Creating your account...');
+  const { data, error } = await db.auth.signUp({
+    email: value('email'),
+    password: value('password'),
+    options: {
+      data: { firstname: value('firstname'), lastname: value('lastname'), address: value('address') },
+      emailRedirectTo: new URL('login.html', location.href).href
+    }
+  });
+  if (error) return say(error.message, 'danger');
+  if (data.session) location.href = 'plans.html';
+  else say('Check your email to confirm your account, then log in.', 'success');
+};
+  </script>
+</body>
+</html>
