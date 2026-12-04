@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>TARGET - Logout</title></head>
+<body>
+<p>Logging out...</p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>db.auth.signOut().finally(() => location.replace('login.html'));</script>
+</body>
+</html>

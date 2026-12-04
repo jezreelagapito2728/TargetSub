@@ -1,66 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TARGET - Profile</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+<html lang="en" dir="ltr">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css" integrity="sha512-F7WyTLiiiPqvu2pGumDR15med0MDkUIo5VTVyyfECR5DZmCnDhti9q5VID02ItWjq6fvDfMaBaDl2J3WdL1uxA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+       <link rel="stylesheet" href="Css/userHome.css">
+    <link rel="stylesheet" href="Css/Cart.css">
+
+      <style type="text/css">
+        .intro .divider {
+           width: 80em;
+           height: 2px;
+           background-color: var(--brand);
+           margin: 18px auto;
+        }
+        .centered{
+          text-align: center;
+        }
+        .addmore{
+          color: blue;
+          font-style: oblique;
+          font-size: 0.8em;
+        }
+        .card{
+          background-color: #3a8878;
+          color: #fff;
+        }
+        .card__title{
+          color: #fff;
+        }
+        .profile{
+          width: 15em;
+          margin: 3em;
+          border-radius: 30em;
+        }
+      </style>
+    <title>TARGET - Account Services</title>
 </head>
-<body class="bg-light">
-  <main class="container" style="max-width:700px">
-    <div id="message" role="alert"></div>
-    <div class="text-center">
-      <img id="photo" class="rounded-circle mb-2" width="120" height="120" alt="Profile picture" src="images/prof.svg">
-      <h2 id="name"></h2>
-      <h4 id="balance"></h4>
-      <label class="form-label" for="file">Change picture</label>
-      <input id="file" type="file" accept="image/*" class="form-control mb-3">
-    </div>
-    <form id="money" class="input-group mb-4">
-      <input id="amount" type="number" min="1" max="10000" class="form-control" placeholder="Demo amount" required>
-      <button class="btn btn-success">Add Money</button>
-    </form>
-    <h3>Purchase History</h3>
-    <ul id="history" class="list-group mb-5"></ul>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
-  <script>
+
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="75">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="navbar">
+      <div class="container">
+          <a class="navbar-brand logo-text" href="#"><img src="images/logo.png" style="width: 200px;" alt=""></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                  <li class="nav-item">
+                      <a class='nav-link' href='plans.html'>All Plans</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class='nav-link' href='discounts.html'>Discounts</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class='nav-link' href='profile.html'>Profile</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="logout.html">Logout</a>
+                  </li>
+              </ul>
+          </div>
+      </div>
+  </nav>
+
+
+
+
+
+    <section id="services" class="bg-light">
+        <div class="container">
+          <!-- SERVICES --><br><br>
+
+          <div class="centered">
+            <img id="photo" src="images/prof.svg" alt="unknown" height="100" width="100" class="profile">
+            <h2 id="name">Name:</h2>
+            <h4>Remaining Balance:₱<span id="balance"></span> <a href="#" id="addmore" class="addmore">Add More</a></h4>
+          </div><br><br><br>
+
+          <div class="col-12 intro text-center">
+                <h1>All Subscribed plans</h1>
+                <div class="divider"></div>
+                <h5>This is your Purchase History</h5>
+          </div>
+          <ul class="cards" id="history">
+
+          </ul>
+        </div><br><br>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <ul class="p-0">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#choose">Choose Us</a></li>
+                        <li><a href="#creators">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                    <p class="my-3">Copyright 2022 © Designed by BrookSide Group. All rights reserved.</p>
+                    <ul class="p-0">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+// Usernames are turned into an internal address for Supabase Auth
+const toEmail = (name) => name.includes('@') ? name.trim() : `${name.trim().toLowerCase()}@users.targetsub.vercel.app`;
 (async () => {
-  const profile = await requireLogin();
+  const profile = await getProfile();
+  if (!profile) { location.href = 'login.html'; return; }
   const $ = (id) => document.getElementById(id);
-  $('name').textContent = `${profile.firstname} ${profile.lastname}`.trim() || profile.email;
-  const showBalance = (b) => $('balance').textContent = `Balance: ₱${b}`;
-  showBalance(profile.balance);
+  $('name').textContent = `Name: ${profile.firstname} ${profile.lastname}`;
+  $('balance').textContent = profile.balance;
   if (profile.image_url) $('photo').src = profile.image_url;
 
-  $('money').onsubmit = async (e) => {
+  $('addmore').onclick = async (e) => {
     e.preventDefault();
-    const { data, error } = await db.rpc('add_demo_money', { p_amount: Number($('amount').value) });
-    if (error) return say(error.message, 'danger');
-    showBalance(data);
-    e.target.reset();
-    say('Demo money added', 'success');
+    const amount = prompt('Amount of Money (demo, 1 to 10000)');
+    if (!amount) return;
+    const { data, error } = await db.rpc('add_demo_money', { p_amount: Math.floor(Number(amount)) });
+    if (error) return alert(error.message);
+    $('balance').textContent = data;
   };
 
-  $('file').onchange = async () => {
-    const file = $('file').files[0];
-    if (!file) return;
-    const path = `${profile.id}/${Date.now()}.${file.name.split('.').pop()}`;
-    const upload = await db.storage.from('avatars').upload(path, file);
-    if (upload.error) return say(upload.error.message, 'danger');
-    const url = db.storage.from('avatars').getPublicUrl(path).data.publicUrl;
-    const { error } = await db.from('profiles').update({ image_url: url }).eq('id', profile.id);
-    if (error) return say(error.message, 'danger');
-    $('photo').src = url;
-  };
+  const [orders, plans, discounts] = await Promise.all([
+    db.from('orders').select('*').eq('user_id', profile.id).order('id', { ascending: false }),
+    db.from('plans').select('*'),
+    db.from('discounts').select('*')
+  ]);
+  if (orders.error) return alert(orders.error.message);
+  const catalog = [...(plans.data || []), ...(discounts.data || [])];
 
-  const { data, error } = await db.from('orders').select('*').eq('user_id', profile.id).order('id', { ascending: false });
-  if (error) return say(error.message, 'danger');
-  $('history').append(...data.map(o => el('li', { className: 'list-group-item',
-    textContent: `${o.name} - ${o.plan_name} - ₱${o.price} / ${o.per} (${new Date(o.created_at).toLocaleDateString()})` })));
-  if (!data.length) $('history').append(el('li', { className: 'list-group-item', textContent: 'No purchases yet' }));
+  $('history').append(...orders.data.map(o => {
+    const p = catalog.find(c => c.Name === o.name && c.Plan === o.plan_name && c.Price === o.price);
+    const content = el('div', { className: 'card__content' },
+      el('div', { className: 'card__title', textContent: o.name }),
+      el('div', { className: 'divider' }),
+      el('div', { className: 'card__title' }, el('h5', { textContent: `${o.plan_name} (₱${o.price} / ${o.per})` })));
+    content.querySelector('.divider').style.backgroundColor = '#fff';
+    if (p) content.append(el('ul', {}, ...[p.Desc1, p.Desc2, p.Desc3, p.Desc4].map(d => el('li', { textContent: d }))));
+    return el('li', { className: 'cards__item' }, el('div', { className: 'card' }, content));
+  }));
 })();
-  </script>
+</script>
 </body>
 </html>

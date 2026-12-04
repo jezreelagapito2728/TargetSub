@@ -1,54 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TARGET - Sign Up</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+    <!-- Required meta tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css" integrity="sha512-F7WyTLiiiPqvu2pGumDR15med0MDkUIo5VTVyyfECR5DZmCnDhti9q5VID02ItWjq6fvDfMaBaDl2J3WdL1uxA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="Css/userHome.css">
+	<link rel="stylesheet" type="text/css" href="Css/login.css">
+		<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link href="https://fonts.googleapis.com/css2?family=Orelega+One&display=swap" rel="stylesheet">
+	<script src="https://kit.fontawesome.com/a81368914c.js"></script>
+	<link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
+
+    <title>TARGET - Account Services</title>
 </head>
-<body class="bg-light">
-  <main class="container" style="max-width:420px">
-    <h2 class="text-center">Sign Up</h2>
-    <div id="message" role="alert"></div>
-    <form id="form">
-      <label class="form-label" for="firstname">First name</label>
-      <input class="form-control mb-3" id="firstname" type="text" required>
-      <label class="form-label" for="lastname">Last name</label>
-      <input class="form-control mb-3" id="lastname" type="text" required>
-      <label class="form-label" for="address">Address</label>
-      <input class="form-control mb-3" id="address" type="text" required>
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control mb-3" id="email" type="email" required>
-      <label class="form-label" for="password">Password</label>
-      <input class="form-control mb-3" id="password" type="password" minlength="8" required>
-      <label class="form-label" for="confirm">Confirm password</label>
-      <input class="form-control mb-3" id="confirm" type="password" required>
-      <button class="btn btn-success w-100">Sign Up</button>
-    </form>
-    <p class="text-center my-3">Already have an account? <a href="login.html">Login</a></p>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
-  <script>
-drawNav(null);
+
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="75">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="navbar">
+      <div class="container">
+          <a class="navbar-brand logo-text" href="#"><img src="images/logo.png" height="50em" alt=""></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                  <li class="nav-item">
+                      <a class="nav-link" href="index.html#home">Home</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="index.html#choose">Choose Us</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="index.html#services">Services</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="index.html#reviews">Reviews</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="index.html#contact">Contact</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="login.html">Login</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="register.html">Sign-Up</a>
+                  </li>
+              </ul>
+          </div>
+      </div>
+  </nav>
+
+    <!-- SERVICES -->
+    <section id="services" class="bg-light">
+        <div class="container01">
+<div class="container01">
+      		<div class="img">
+      			<img src="images/bg5.svg">
+      		</div>
+      		<div class="login-content">
+      			<form id="form">
+      				<img src="images/prof.svg">
+      				<h2 class="title">SignUp</h2>
+      							<div class="input-div one">
+      								 <div class="i">
+      										<i class="fas fa-user"></i>
+      								 </div>
+                      <div class="div">
+      										<h5>Firstname</h5>
+      										<input type="text" name="firstname" class="input" required>
+      								 </div>
+      							</div>
+      							<div class="input-div pass">
+      								 <div class="i">
+      								 		<i class="fas fa-user"></i>
+      								 </div>
+                      <div class="div">
+      										<h5>Lastname</h5>
+      										<input type="text" name="lastname" class="input" required>
+      								 </div>
+      							</div>
+      							<div class="input-div pass">
+      								 <div class="i">
+      								 		<i class="fas fa-home-alt"></i>
+      								 </div>
+                        <div class="div">
+      										<h5>Address</h5>
+      										<input type="text" name="address" class="input" required>
+      								 </div>
+      							</div>
+                      <div class="input-div pass">
+      								 <div class="i">
+      								 		<i class="fas fa-user"></i>
+      								 </div>
+      								 <div class="div">
+      										<h5>Username</h5>
+      										<input type="text" name="username" class="input" required>
+      								 </div>
+      							</div>
+      							<div class="input-div pass">
+      								 <div class="i">
+      								 		<i class="fas fa-unlock-alt"></i>
+      								 </div>
+      								 <div class="div">
+      										<h5>Password</h5>
+      										<input type="password" name="password" class="input" required>
+      								 </div>
+      							</div>
+      							<div class="input-div pass">
+      								 <div class="i">
+      										<i class="fas fa-lock"></i>
+      								 </div>
+      								 <div class="div">
+      										<h5>Confirm Password</h5>
+      										<input type="password" name="password_conf" class="input" required>
+      								 </div>
+      							</div>
+                    <!--uploads and image for the account--><br>
+                       <div class="form-group">
+                        <label for="image">Upload your Image</label>
+                         <input type="file" class="form-control" name="f1" accept="image/*">
+                         </div>
+      							<input type="submit" class="btn" value="SignUp" id="login">
+      							<h6>Already have an account?<a href="login.html">LOGIN</a></h6>
+      						</form>
+      				</div>
+      		</div>
+    <script type="text/javascript" src="script/main01.js"></script>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <ul class="p-0">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#choose">Choose Us</a></li>
+                        <li><a href="#creators">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                    <p class="my-3">Copyright 2022 © Designed by BrookSide Group. All rights reserved.</p>
+                    <ul class="p-0">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.iconify.design/iconify-icon/1.0.1/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/js/bootstrap.bundle.min.js" integrity="sha512-PqRelaJGXVuQ81N6wjUrRQelCDR7z8RvKGiR9SbSxKHPIt15eJDmIVv9EJgwq0XvgylszsjzvQ0+VyI2WtIshQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Jarallax -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jarallax/1.12.7/jarallax.min.js" integrity="sha512-JpiSiPEgPmeTAnXyH375a9UxAsjoiyO+lpsayQd7Pcl2+tYf4y1beIF25yDMvmAV7dbZUPqh084iT3D6IQOoHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+// Usernames are turned into an internal address for Supabase Auth
+const toEmail = (name) => name.includes('@') ? name.trim() : `${name.trim().toLowerCase()}@users.targetsub.vercel.app`;
 const form = document.getElementById('form');
-const value = (id) => document.getElementById(id).value;
 form.onsubmit = async (e) => {
   e.preventDefault();
-  if (value('password') !== value('confirm')) return say('Passwords do not match', 'danger');
-  say('Creating your account...');
+  const v = (n) => form.elements[n].value;
+  const username = v('username').trim();
+  if (!/^[A-Za-z0-9._-]{3,30}$/.test(username)) return alert('Username: 3-30 letters, numbers, dot, dash or underscore');
+  if (v('password') !== v('password_conf')) return alert('Password is not Matched!');
+
   const { data, error } = await db.auth.signUp({
-    email: value('email'),
-    password: value('password'),
-    options: {
-      data: { firstname: value('firstname'), lastname: value('lastname'), address: value('address') },
-      emailRedirectTo: new URL('login.html', location.href).href
-    }
+    email: toEmail(username),
+    password: v('password'),
+    options: { data: { username, firstname: v('firstname'), lastname: v('lastname'), address: v('address') } }
   });
-  if (error) return say(error.message, 'danger');
-  if (data.session) location.href = 'plans.html';
-  else say('Check your email to confirm your account, then log in.', 'success');
+  if (error) return alert(error.message);
+  if (!data.session) return alert('Turn off "Confirm email" in Supabase, then try another username.');
+
+  const file = form.elements.f1.files[0];
+  if (file) {
+    const path = `${data.user.id}/${Date.now()}.${file.name.split('.').pop()}`;
+    const up = await db.storage.from('avatars').upload(path, file);
+    if (up.error) alert('Account created, but the picture was not uploaded: ' + up.error.message);
+    else await db.from('profiles').update({ image_url: db.storage.from('avatars').getPublicUrl(path).data.publicUrl }).eq('id', data.user.id);
+  }
+  await db.auth.signOut();
+  alert('Your Account has been Created!');
+  location.href = 'login.html';
 };
-  </script>
+</script>
 </body>
 </html>
