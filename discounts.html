@@ -3,30 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TARGET - Discounts</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css" integrity="sha512-F7WyTLiiiPqvu2pGumDR15med0MDkUIo5VTVyyfECR5DZmCnDhti9q5VID02ItWjq6fvDfMaBaDl2J3WdL1uxA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="Css/userHome.css">
+
+  <title>TARGET - Account Services</title>
 </head>
-<body class="bg-light">
-  <main class="container">
-    <h2 class="text-center mb-4">Discounts</h2>
-    <div id="message" role="alert"></div>
-    <div id="list" class="row g-3"></div>
-  </main>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="75">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="navbar">
+    <div class="container">
+      <a class="navbar-brand logo-text" href="index.html"><img src="images/logo.png" style="width: 200px;" alt="TARGET"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="plans.html">All Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="discounts.html">Discounts</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="logout.html">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <br><br>
+    <section class="bg-light" id="pricing">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 intro text-center">
+                    <h2>Christmas Sales Discounts!</h2>
+                    <div class="divider"></div>
+                    <p>Affordable and discounted prices!</p>
+                </div>
+            </div>
+            <div class="row text-center">
+                <div class="col-lg-4">
+                    <div class="pricing-table">
+                        <h6 class="mt-4">Netflix</h6>
+                        <h1> starts at ₱150</h1>
+                        <ul class="mt-4">
+                            <li>Watch on your laptop and TV</li>
+                            <li>Watch on your mobile phone and tablet</li>
+                            <li>Unlimited movies and TV shows</li>
+                            <li>Screens you can watch at the same time(1) </li>
+                            <li class="grey"><a href="checkout.html?type=discount&id=1" class="buttonn">Pay</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-white">
+                    <div class="pricing-table active">
+                        <h6 class="mt-4">HBO Go</h6>
+                        <h1>starts at ₱90</h1>
+                        <ul class="mt-4">
+                            <li>All of HBO</li>
+                            <li>Stream on Phone, TV, Tablet and Laptop</li>
+                            <li>Stream Live Episodes</li>
+                            <li>TV Package</li>
+                            <li class="grey"><a href="checkout.html?type=discount&id=2" class="buttonn">Pay</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="pricing-table">
+                        <h6 class="mt-4">Disney Plus</h6>
+                        <h1>starts at ₱55</h1>
+                        <ul class="mt-4">
+                            <li>Watch all our titles</li>
+                            <li>Download and watch offline</li>
+                            <li>Concurrent streaming (4 screens)</li>
+                            <li>Up to 4k Ultra HD</li>
+                            <li class="grey"><a href="checkout.html?type=discount&id=3" class="buttonn">Pay</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Footer -->
+  <footer class="text-white text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 mx-auto">
+          <ul class="p-0">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#choose">Choose Us</a></li>
+            <li><a href="index.html#creators">About Us</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#reviews">Reviews</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+          <p class="my-3">Copyright 2022 © Designed by BrookSide Group. All rights reserved.</p>
+          <ul class="p-0">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
   <script>
 (async () => {
   await requireLogin();
-  const { data, error } = await db.from('discounts').select('*').order('id');
-  if (error) return say(error.message, 'danger');
-  document.getElementById('list').append(...data.map(p =>
-    el('div', { className: 'col-md-4' },
-      el('div', { className: 'card h-100' },
-        el('div', { className: 'card-body d-flex flex-column' },
-          el('h5', { textContent: p.Name }),
-          el('h6', { textContent: `${p.Plan} - ₱${p.Price} / ${p.Per}` }),
-          el('ul', {}, ...[p.Desc1, p.Desc2, p.Desc3, p.Desc4].map(d => el('li', { textContent: d }))),
-          el('a', { className: 'btn btn-success mt-auto', textContent: 'Pay', href: `checkout.html?type=discount&id=${p.id}` }))))));
+  const { data, error } = await db.from('discounts').select('id, "Price"');
+  if (error) return alert('Could not load prices: ' + error.message);
+  data.forEach(item => {
+    const pay = document.querySelector(`a[href="checkout.html?type=discount&id=${item.id}"]`);
+    if (pay) pay.closest('.pricing-table').querySelector('h1').textContent = `starts at ₱${item.Price}`;
+  });
 })();
   </script>
 </body>

@@ -3,56 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TARGET - Admin</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css" integrity="sha512-F7WyTLiiiPqvu2pGumDR15med0MDkUIo5VTVyyfECR5DZmCnDhti9q5VID02ItWjq6fvDfMaBaDl2J3WdL1uxA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="Css/userHome.css">
+
+  <title>TARGET - Account Services</title>
 </head>
-<body class="bg-light">
-  <main class="container-fluid">
-    <div id="message" role="alert"></div>
-    <h3>Accounts</h3>
-    <div class="table-responsive"><table class="table table-bordered bg-white">
-      <thead><tr><th>Email</th><th>First name</th><th>Last name</th><th>Address</th><th>Actions</th></tr></thead>
-      <tbody id="accounts"></tbody>
-    </table></div>
-    <h3>Purchase History</h3>
-    <div class="table-responsive"><table class="table table-bordered bg-white">
-      <thead><tr><th>ID</th><th>Email</th><th>Name</th><th>Plan</th><th>Price</th><th>Per</th><th>Date</th></tr></thead>
-      <tbody id="orders"></tbody>
-    </table></div>
-  </main>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="75">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="navbar">
+    <div class="container">
+      <a class="navbar-brand logo-text" href="index.html"><img src="images/logo.png" style="width: 200px;" alt="TARGET"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="admin-purchases.html">Purchase History</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html">Accounts</a></li>
+          <li class="nav-item"><a class="nav-link" href="logout.html">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="services" class="bg-light">
+    <div class="container">
+      <br><br><br><br>
+      <h2 class="vatext">View Account</h2>
+      <div class="col-lg-12 table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>ID</th><th>Image</th><th>Firstname</th><th>Lastname</th><th>Address</th><th>Username</th><th>Edit</th><th>Delete</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-white text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 mx-auto">
+          <ul class="p-0">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#choose">Choose Us</a></li>
+            <li><a href="index.html#creators">About Us</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#reviews">Reviews</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+          <p class="my-3">Copyright 2022 © Designed by BrookSide Group. All rights reserved.</p>
+          <ul class="p-0">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
   <script>
 (async () => {
-  const me = await requireLogin();
-  if (!me.is_admin) { location.href = 'plans.html'; return; }
+  const me = await requireAdmin();
+  const { data, error } = await db.from('profiles').select('*').order('email');
+  if (error) return alert(error.message);
 
-  const users = await db.from('profiles').select('*').order('email');
-  const orders = await db.from('orders').select('*').order('id', { ascending: false });
-  if (users.error || orders.error) return say((users.error || orders.error).message, 'danger');
-
-  document.getElementById('accounts').append(...users.data.map(u => {
-    const inputs = ['firstname', 'lastname', 'address'].map(k => el('input', { className: 'form-control', value: u[k], name: k }));
-    const row = el('tr', {}, el('td', { textContent: u.email }), ...inputs.map(i => el('td', {}, i)));
-    const save = el('button', { className: 'btn btn-success btn-sm me-2', textContent: 'Save', onclick: async () => {
-      const changes = Object.fromEntries(inputs.map(i => [i.name, i.value]));
-      const { error } = await db.from('profiles').update(changes).eq('id', u.id);
-      say(error ? error.message : 'Saved', error ? 'danger' : 'success');
-    } });
-    const remove = el('button', { className: 'btn btn-danger btn-sm', textContent: 'Delete', disabled: u.id === me.id, onclick: async () => {
-      if (!confirm(`Delete ${u.email}?`)) return;
-      const { error } = await db.rpc('admin_delete_user', { p_user: u.id });
-      if (error) return say(error.message, 'danger');
+  document.getElementById('rows').append(...data.map((u, index) => {
+    const remove = el('button', { type: 'button', className: 'btn-danger', textContent: 'Delete', disabled: u.id === me.id });
+    remove.onclick = async () => {
+      if (!confirm(`Delete ${toUsername(u.email)} and their purchase history?`)) return;
+      const result = await db.rpc('admin_delete_user', { p_user: u.id });
+      if (result.error) return alert(result.error.message);
       location.reload();
-    } });
-    row.append(el('td', {}, save, remove));
-    return row;
+    };
+    return el('tr', {},
+      el('td', { textContent: index + 1 }),
+      el('td', {}, el('img', { src: u.image_url || 'images/prof.svg', height: 100, width: 100, alt: '' })),
+      ...[u.firstname, u.lastname, u.address, toUsername(u.email)].map(v => el('td', { textContent: v })),
+      el('td', {}, el('a', { href: `edit-account.html?id=${u.id}` },
+        el('button', { type: 'button', className: 'btn-success', textContent: 'Edit' }))),
+      el('td', {}, remove));
   }));
-
-  const emails = Object.fromEntries(users.data.map(u => [u.id, u.email]));
-  document.getElementById('orders').append(...orders.data.map(o => el('tr', {},
-    ...[o.id, emails[o.user_id], o.name, o.plan_name, `₱${o.price}`, o.per, new Date(o.created_at).toLocaleDateString()]
-      .map(v => el('td', { textContent: v })))));
 })();
   </script>
 </body>
