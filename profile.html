@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css" integrity="sha512-F7WyTLiiiPqvu2pGumDR15med0MDkUIo5VTVyyfECR5DZmCnDhti9q5VID02ItWjq6fvDfMaBaDl2J3WdL1uxA==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="Css/userHome.css">
-  <link rel="stylesheet" href="Css/Cart.css">
-  <style type="text/css">
+<html lang="en" dir="ltr">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css" integrity="sha512-F7WyTLiiiPqvu2pGumDR15med0MDkUIo5VTVyyfECR5DZmCnDhti9q5VID02ItWjq6fvDfMaBaDl2J3WdL1uxA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+       <link rel="stylesheet" href="Css/userHome.css">
+    <link rel="stylesheet" href="Css/Cart.css">
+
+      <style type="text/css">
         .intro .divider {
            width: 80em;
            height: 2px;
@@ -38,81 +44,100 @@
           border-radius: 30em;
         }
       </style>
-  <title>TARGET - Account Services</title>
+    <title>TARGET - Account Services</title>
 </head>
+
 <body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="75">
 
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="navbar">
-    <div class="container">
-      <a class="navbar-brand logo-text" href="index.html"><img src="images/logo.png" style="width: 200px;" alt="TARGET"></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="plans.html">All Plans</a></li>
-          <li class="nav-item"><a class="nav-link" href="discounts.html">Discounts</a></li>
-          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
-          <li class="nav-item"><a class="nav-link" href="logout.html">Logout</a></li>
-        </ul>
+      <div class="container">
+          <a class="navbar-brand logo-text" href="#"><img src="images/logo.png" style="width: 200px;" alt=""></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                  <li class="nav-item">
+                      <a class='nav-link' href='plans.html'>All Plans</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class='nav-link' href='discounts.html'>Discounts</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class='nav-link' href='profile.html'>Profile</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="logout.html">Logout</a>
+                  </li>
+              </ul>
+          </div>
       </div>
-    </div>
   </nav>
 
-  <section id="services" class="bg-light">
-    <div class="container">
-      <br><br>
-      <div class="centered">
-        <img id="photo" src="images/prof.svg" alt="Profile picture" height="100" width="100" class="profile">
-        <h2 id="name">Name:</h2>
-        <h4>Remaining Balance:<span id="balance"></span> <a href="add-money.html" class="addmore">Add More</a></h4>
-      </div>
-      <br><br><br>
-      <div class="col-12 intro text-center">
-        <h1>All Subscribed plans</h1>
-        <div class="divider"></div>
-        <h5>This is your Purchase History</h5>
-      </div>
-      <ul class="cards" id="history"></ul>
-    </div>
-    <br><br>
-  </section>
 
-  <!-- Footer -->
-  <footer class="text-white text-center">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-8 mx-auto">
-          <ul class="p-0">
-            <li><a href="index.html#home">Home</a></li>
-            <li><a href="index.html#choose">Choose Us</a></li>
-            <li><a href="index.html#creators">About Us</a></li>
-            <li><a href="index.html#services">Services</a></li>
-            <li><a href="index.html#reviews">Reviews</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
+
+
+
+    <section id="services" class="bg-light">
+        <div class="container">
+          <!-- SERVICES --><br><br>
+
+          <div class="centered">
+            <img id="photo" src="images/prof.svg" alt="unknown" height="100" width="100" class="profile">
+            <h2 id="name">Name:</h2>
+            <h4>Remaining Balance:₱<span id="balance"></span> <a href="addmoney.html" class="addmore">Add More</a></h4>
+          </div><br><br><br>
+
+          <div class="col-12 intro text-center">
+                <h1>All Subscribed plans</h1>
+                <div class="divider"></div>
+                <h5>This is your Purchase History</h5>
+          </div>
+          <ul class="cards" id="history">
+
           </ul>
-          <p class="my-3">Copyright 2022 © Designed by BrookSide Group. All rights reserved.</p>
-          <ul class="p-0">
-            <li><a href="#">Facebook</a></li>
-            <li><a href="#">Twitter</a></li>
-            <li><a href="#">Instagram</a></li>
-          </ul>
+        </div><br><br>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <ul class="p-0">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#choose">Choose Us</a></li>
+                        <li><a href="#creators">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                    <p class="my-3">Copyright 2022 © Designed by BrookSide Group. All rights reserved.</p>
+                    <ul class="p-0">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
-  <script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+// Usernames are turned into an internal address for Supabase Auth
+const toEmail = (name) => name.includes('@') ? name.trim() : `${name.trim().toLowerCase()}@users.targetsub.vercel.app`;
 (async () => {
-  const profile = await requireLogin();
+  const profile = await getProfile();
+  if (!profile) { location.href = 'login.html'; return; }
   const $ = (id) => document.getElementById(id);
   $('name').textContent = `Name: ${profile.firstname} ${profile.lastname}`;
-  $('balance').textContent = `₱${profile.balance}`;
+  $('balance').textContent = profile.balance;
   if (profile.image_url) $('photo').src = profile.image_url;
 
   const [orders, plans, discounts] = await Promise.all([
@@ -124,18 +149,16 @@
   const catalog = [...(plans.data || []), ...(discounts.data || [])];
 
   $('history').append(...orders.data.map(o => {
-    // Descriptions come from the matching plan or discount
-    const item = catalog.find(p => p.Name === o.name && p.Plan === o.plan_name && p.Price === o.price && p.Per === o.per) || {};
-    const lines = [item.Desc1, item.Desc2, item.Desc3, item.Desc4].filter(Boolean);
-    return el('li', { className: 'cards__item' },
-      el('div', { className: 'card' },
-        el('div', { className: 'card__content' },
-          el('div', { className: 'card__title', textContent: o.name }),
-          el('div', { className: 'divider', style: 'background-color:#fff;' }),
-          el('div', { className: 'card__title' }, el('h5', { textContent: `${o.plan_name} (₱${o.price} / ${o.per})` })),
-          el('ul', { className: 'card__text' }, ...lines.map(text => el('li', { textContent: text }))))));
+    const p = catalog.find(c => c.Name === o.name && c.Plan === o.plan_name && c.Price === o.price);
+    const content = el('div', { className: 'card__content' },
+      el('div', { className: 'card__title', textContent: o.name }),
+      el('div', { className: 'divider' }),
+      el('div', { className: 'card__title' }, el('h5', { textContent: `${o.plan_name} (₱${o.price} / ${o.per})` })));
+    content.querySelector('.divider').style.backgroundColor = '#fff';
+    if (p) content.append(el('ul', {}, ...[p.Desc1, p.Desc2, p.Desc3, p.Desc4].map(d => el('li', { textContent: d }))));
+    return el('li', { className: 'cards__item' }, el('div', { className: 'card' }, content));
   }));
 })();
-  </script>
+</script>
 </body>
 </html>

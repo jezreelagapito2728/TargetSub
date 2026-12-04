@@ -141,7 +141,8 @@ form.onsubmit = async (e) => {
   const { error } = await db.auth.signInWithPassword({
     email: toEmail(form.elements.username.value), password: form.elements.password.value });
   if (error) return alert('Wrong Username or Password!');
-  location.href = 'plans.html';
+  const me = await getProfile();
+  location.href = me && me.is_admin ? 'adminpurchase.html' : 'plans.html';
 };
 </script>
 </body>
