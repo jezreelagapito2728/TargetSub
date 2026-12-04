@@ -1423,5 +1423,22 @@ HBO GO is the streaming home of Hollywood blockbusters, ground-breaking series a
     'doTracking': true,
      });
 </script>
+
+<ul id="plans"></ul>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const db = supabase.createClient('https://crpwzlrpcpazoovtjpwr.supabase.co', 'sb_publishable_NaInUDRkuL_W0wwfxLpqNw_z4Ybs-b4');
+
+  db.from('plans').select('*').order('id').then(({ data, error }) => {
+    if (error) return console.error(error);
+    data.forEach(p => {
+      const li = document.createElement('li');
+      li.textContent = `${p.Name} - ${p.Plan}: ₱${p.Price} (${p.Per})`;
+      document.getElementById('plans').appendChild(li);
+    });
+  });
+</script>
+
 </body>
 </html>
